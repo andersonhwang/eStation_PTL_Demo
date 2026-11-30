@@ -10,6 +10,7 @@
             <c:BoolConverter x:Key="BoolConverter"/>
             <c:ApStatusConverter x:Key="ApStatusConverter"/>
             <c:TagStatusConverter x:Key="TagStatusConverter"/>
+            <c:TagCountConverter x:Key="TagCountConverter"/>
             <c:VisibilityConverter x:Key="VisibilityConverter"/>
             <c:OtaTypeConverter x:Key="OtaTypeConverter"/>
             <c:ConnTypeConverter x:Key="ConnTypeConverter"/>

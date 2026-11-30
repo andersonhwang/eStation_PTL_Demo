@@ -24,7 +24,7 @@
     /// <summary>
     /// Ptl order item
     /// </summary>
-    internal class OrderItem : ITagItem
+    internal class OrderItem
     {
         /// <summary>
         /// Tag ID
@@ -42,24 +42,5 @@
         /// LED light flashing: True-Yes, False-No
         /// </summary>
         public bool Flashing { get; set; } = true;
-        /// <summary>
-        /// Get Ptl order item bytes
-        /// </summary>
-        /// <returns></returns>
-        public byte[] Bytes()
-            =>
-        [
-            Convert.ToByte(TagID[6..8], 16),
-            Convert.ToByte(TagID[8..10], 16),
-            Convert.ToByte(TagID[10..12], 16),
-            Byte()
-        ];
-
-        /// <summary>
-        /// Get color byte
-        /// </summary>
-        /// <returns>Color byte</returns>
-        private byte Byte()
-            => (byte)((Beep ? 0x08 : 0x00) | (Color == 0 ? 0x00 : Flashing ? 0xC0 : 0x40) | Color);
     }
 }

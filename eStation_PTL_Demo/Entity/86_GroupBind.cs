@@ -3,7 +3,7 @@
     /// <summary>
     /// Group bind
     /// </summary>
-    public class GroupBind : SequenceEntity, ITag
+    public class GroupBind : SequenceEntity
     {
         /// <summary>
         /// Group code
@@ -14,12 +14,6 @@
         /// Items ID
         /// </summary>
         public string[] Items { get; set; } = [];
-
-        /// <summary>
-        /// Get length
-        /// </summary>
-        /// <returns>Length</returns>
-        public byte Length() => (byte)(Items.Length * 4 + 8);
 
         /// <summary>
         /// Default constructor

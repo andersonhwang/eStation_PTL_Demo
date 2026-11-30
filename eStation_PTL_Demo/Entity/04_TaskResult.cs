@@ -73,6 +73,10 @@
         /// 电池电压值实际电压值*10，档位0.1V
         /// </summary>
         public int Voltage { get; set; } = 0;
+        /// <summary>
+        /// Segment
+        /// </summary>
+        public string Segment { get; set; } = string.Empty;
     }
 
     public class TaskResultV1
@@ -93,6 +97,7 @@
         public int RfPowerRecv { get; set; } = -256;
         public int Battery { get; set; } = 0;
         public int Sequence { get; set; } = 0;
+        public string Segment { get; set; } = string.Empty;
         public Color[] Colors { get; set; } = [];
         public int Group { get; set; } = 0;        
     }

@@ -13,10 +13,11 @@
     <Copyright>ETAG Technology Co., Ltd</Copyright>
     <PackageProjectUrl>https://github.com/andersonhwang/eStation_PTL_Demo</PackageProjectUrl>
     <Title>eStation_Ptl_Demo</Title>
-    <Version>1.0.5</Version>
+    <Version>1.0.7</Version>
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
     <PackageReference Include="Extended.Wpf.Toolkit" Version="4.7.25104.5739" />
     <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.135" />
     <PackageReference Include="MQTTnet" Version="4.3.7.1207" />

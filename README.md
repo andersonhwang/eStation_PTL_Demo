@@ -3,9 +3,9 @@ Welcome to eStation PTL edition!
 
 eStation PTL edition is designed for developers to quick integerate ETAG PTL with their projects. eStation use MQTT protocol and esay to configure/integerate.
 
-Release Date: ----
+Release Date: 2026-11-30
 
-Firmware: ---
+Firmware: 13
 
 # 1. Work with Mosquitto
 

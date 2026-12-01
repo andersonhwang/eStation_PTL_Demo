@@ -190,6 +190,9 @@ namespace eStation_PTL_Demo.ViewModel
                 case "R":   // Reset
                     Reset();
                     break;
+                case "S":   // Reset
+                    await SendSegmentOrder();
+                    break;
             }
 
             if (code == "E" || code == "R") return;
@@ -268,6 +271,48 @@ namespace eStation_PTL_Demo.ViewModel
             if (items.Count > 0)
             {
                 await SendService.Instance.Send(new Order
+                {
+                    Time = header.Time,
+                    Items = [.. items],
+                });
+                items.Clear();
+            }
+        }
+
+        /// <summary>
+        /// Send
+        /// </summary>
+        private async Task SendSegmentOrder()
+        {
+            var items = new List<SegmentOrderItem>();
+            foreach (var tag in Tags)
+            {
+                if (!tag.Select) continue;
+                items.Add(new SegmentOrderItem
+                {
+                    TagID = tag.TagID,
+                    Beep = tag.Beep,
+                    Flashing = tag.Flashing,
+                    Color = GetColor(tag.R, tag.G, tag.B),
+                    Segments = tag.Segment
+                });
+                tag.Status = TagStatus.Sending;
+                tag.LastSend = DateTime.Now;
+                tag.SendCount++;
+                ResetTag(tag, true);
+                if (items.Count > 59)
+                {
+                    await SendService.Instance.Send(new SegmentOrder
+                    {
+                        Time = header.Time,
+                        Items = [.. items],
+                    });
+                    items.Clear();
+                }
+            }
+            if (items.Count > 0)
+            {
+                await SendService.Instance.Send(new SegmentOrder
                 {
                     Time = header.Time,
                     Items = [.. items],
@@ -828,6 +873,15 @@ namespace eStation_PTL_Demo.ViewModel
                             case 4: tag.Status = TagStatus.Duplicate; tag.LastReceive = DateTime.Now; break;
                             default: break;
                         }
+                        tag.RfPower = item.RfPower;
+                        tag.Battery = item.Voltage;
+                        tag.Version = item.Version;
+                        tag.Group = item.Group;
+                        tag.Type = item.Type;
+                        tag.Speed = item.SleepInterval;
+                        tag.Heartbeat = item.HeartbeatInterval;
+                        tag.TurnOff = item.TurnOffInterval;
+                        tag.Segment = item.Segment;
                     }
                 }
                 catch (Exception ex)

@@ -22,7 +22,7 @@
     public class TagResult
     {
         /// <summary>
-        /// 返回类型，心跳(0)/数据反馈(1)/按键(2)/群控(3)/数据反馈去重(4)
+        /// 返回类型，心跳(0)/数据反馈(1)/按键(2)/群控(3)/数据反馈去重(4)/Fn(5)
         /// </summary>
         public int DataType { get; set; } = 0;
         /// <summary>

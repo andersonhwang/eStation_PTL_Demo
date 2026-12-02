@@ -102,6 +102,10 @@
                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=Self},Path=Text}"  Value="Key">
                         <Setter Property="Foreground" Value="Blue"/>
                     </DataTrigger>
+                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=Self},Path=Text}"  Value="Fn">
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Background" Value="BlueViolet"/>
+                    </DataTrigger>
                 </Style.Triggers>
             </Style>
             <Style TargetType="Label" x:Key="lblT">

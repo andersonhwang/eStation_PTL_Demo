@@ -11,5 +11,6 @@
         Key = 6,
         GroupControl = 7,
         Duplicate = 8,
+        Fn = 9,
     }
 }

@@ -854,7 +854,7 @@ namespace eStation_PTL_Demo.ViewModel
                         tag.Heartbeat = item.HeartbeatInterval;
                         tag.TurnOff = item.TurnOffInterval;
 
-                        switch (item.DataType)
+                            switch (item.DataType)
                         {
                             case 0: 
                                 tag.HeartbeatCount++; tag.LastHeartbeat = DateTime.Now; tag.Status = TagStatus.Heartbeat;
@@ -871,6 +871,7 @@ namespace eStation_PTL_Demo.ViewModel
                             case 2: tag.KeyCount++; tag.LastKey = DateTime.Now; tag.Status = TagStatus.Key; break;
                             case 3: tag.Status = TagStatus.GroupControl; tag.LastReceive = DateTime.Now; break;
                             case 4: tag.Status = TagStatus.Duplicate; tag.LastReceive = DateTime.Now; break;
+                            case 5: tag.KeyCount++; tag.LastKey = DateTime.Now; tag.Status = TagStatus.Fn;break;
                             default: break;
                         }
                         tag.RfPower = item.RfPower;

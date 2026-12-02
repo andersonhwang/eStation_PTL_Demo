@@ -27,6 +27,7 @@ namespace eStation_PTL_Demo.Converter
                 TagStatus.Key => "Key",
                 TagStatus.GroupControl => "Group",
                 TagStatus.Duplicate => "Duplicate",
+                TagStatus.Fn => "Fn",
                 _ => "--",
             };
         }
@@ -43,6 +44,7 @@ namespace eStation_PTL_Demo.Converter
                 "Key" => TagStatus.Key,
                 "Group" => TagStatus.GroupControl,
                 "Duplicate" => TagStatus.Duplicate,
+                "Fn" => TagStatus.Fn,
                 _ => TagStatus.Init,
             };
         }
